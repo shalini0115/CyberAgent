@@ -1,0 +1,12 @@
+services:
+  lab:                       # intentionally vulnerable - bound to localhost only
+    build: .
+    ports: ["127.0.0.1:5001:5001"]
+  agent:
+    build: .
+    depends_on: [lab]
+    environment:
+      LAB_URL: http://lab:5001
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    volumes: ["./results:/app/results"]
+    command: python -m bench.run_benchmark --mode ${MODE:-rules} --runs 5
