@@ -20,5 +20,4 @@ LLM tool-calling agent that autonomously performs recon against a **deliberately
 - redundant_actions: exact duplicate (tool, args) calls
 - effort_reduction: 1 - agent tool calls / HTTP requests those calls automate (manual-step proxy)
 
-**Use numbers from YOUR run in your resume.** `rules` mode is an offline baseline; report `llm` results for the LLM claim.
-Authorized, local testing only. Do not point this at systems you don't own.
+
